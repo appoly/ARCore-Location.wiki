@@ -1,5 +1,7 @@
 `arcore-location` tells you where a real-world coordinate is in ARCore's world. You create the anchor and draw the content, with ARCore directly or any renderer: [SceneView](https://github.com/SceneView/sceneview-android), Filament, or your own OpenGL or Vulkan code.
 
+For a complete working app, see [`example-core`](https://github.com/appoly/ARCore-Location/tree/main/example-core) in the repository. It uses ARCore directly, draws the camera image with OpenGL and puts Android views over the camera at each target's screen position.
+
 ## Setup
 
 Add JitPack to your repositories (`maven("https://jitpack.io")`), then the library:
