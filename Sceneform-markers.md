@@ -1,4 +1,4 @@
-These options belong to `LocationMarker` and `LocationScene` in the `arcore-location-sceneform` module.
+These options belong to `LocationMarker` and `LocationScene` in the `arcore-location-sceneform` module, which is for apps that already use Sceneform. For a new app, start with [[Getting started|Getting-started]].
 
 ## How a marker is built
 

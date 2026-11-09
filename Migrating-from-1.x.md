@@ -2,7 +2,7 @@ Version 2.0 changes most of the public API. Each 1.x class and method is listed 
 
 ## Dependencies
 
-1.x was a single artifact. 2.0 has two modules; if you used 1.x with Sceneform, you want the Sceneform module:
+1.x was a single artifact. 2.0 has two modules. The quickest upgrade is to the Sceneform module, which keeps `LocationScene` and `LocationMarker`. If you'd rather move off Sceneform at the same time, which you'll need to do to publish updates on Google Play, use the core module and follow [[Getting started|Getting-started]]. The rest of this page covers the Sceneform module:
 
 ```kotlin
 // Before

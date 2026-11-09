@@ -24,7 +24,17 @@ The example app reads the key from `arcore.apiKey` in `local.properties`, so it 
 
 ## Enabling it in the session
 
-With Sceneform's `ArFragment`:
+Set the mode before configuring the session:
+
+```java
+Config config = session.getConfig();
+if (session.isGeospatialModeSupported(Config.GeospatialMode.ENABLED)) {
+    config.setGeospatialMode(Config.GeospatialMode.ENABLED);
+}
+session.configure(config);
+```
+
+With Sceneform's `ArFragment`, do the same in its session configuration listener:
 
 ```java
 arFragment.setOnSessionConfigurationListener((session, config) -> {
@@ -33,8 +43,6 @@ arFragment.setOnSessionConfigurationListener((session, config) -> {
     }
 });
 ```
-
-If you configure the session yourself, set the mode before calling `session.configure(config)`.
 
 ## What the library does with it
 

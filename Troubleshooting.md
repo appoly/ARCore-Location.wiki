@@ -38,10 +38,10 @@ Check `tracker.getEarthState()`:
 
 The tracker also waits until the Geospatial horizontal accuracy is 15 metres or better. See [[Geospatial API|Geospatial-API]].
 
-## Markers disappear beyond 30 metres
+## Distant markers disappear
 
-Sceneform clips at 30 metres. Keep `setMaxRenderDistanceMetres` below that; further markers are drawn at that distance.
+Renderers don't draw anything beyond their camera's far clipping plane. Keep the maximum render distance (the third argument to `GeoTracker.place`) below it, and further targets are drawn at that distance in the right direction. Sceneform clips at 30 metres, so with the Sceneform module keep `setMaxRenderDistanceMetres` below 30.
 
 ## Google Play rejects the app for 16 KB page size
 
-This happens with the Sceneform module. Its Filament libraries aren't 16 KB aligned, and Sceneform is archived, so this can't be fixed there. Use the core module with a maintained renderer; see [[Using another renderer|Using-another-renderer]].
+This happens with the Sceneform module. Its Filament libraries aren't 16 KB aligned, and Sceneform is archived, so this can't be fixed there. Use the core module instead; see [[Getting started|Getting-started]].
