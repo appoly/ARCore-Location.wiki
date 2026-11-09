@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 370" width="780" height="370" role="img" aria-labelledby="t d">
+  <title id="t">How distant targets are drawn</title>
+  <desc id="d">Top view: a target 1 km away is drawn on the 25 metre render distance circle along the same bearing. Side view: its height above the camera is scaled by the same ratio, so it keeps the same angle above the horizon.</desc>
+  <style>
+    .bg { fill: #ffffff; stroke: #d1d9e0; }
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; fill: #1f2328; }
+    .title { font-size: 15px; font-weight: 600; }
+    .muted { fill: #59636e; font-size: 12px; }
+    .ink { stroke: #1f2328; fill: none; }
+    .faint { stroke: #8c959f; fill: none; }
+    .hill { fill: #8c959f; opacity: 0.18; }
+    .drawn { fill: #0969da; }
+    .drawn-line { stroke: #0969da; fill: none; }
+    .real { stroke: #cf222e; fill: none; }
+    .real-text { fill: #cf222e; }
+    .drawn-text { fill: #0969da; }
+    .cam { fill: #1f2328; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      text { fill: #e6edf3; }
+      .muted { fill: #9198a1; }
+      .ink { stroke: #e6edf3; }
+      .faint { stroke: #6e7681; }
+      .hill { fill: #6e7681; opacity: 0.35; }
+      .drawn { fill: #4493f8; }
+      .drawn-line { stroke: #4493f8; }
+      .real { stroke: #f85149; }
+      .real-text { fill: #f85149; }
+      .drawn-text { fill: #4493f8; }
+      .cam { fill: #e6edf3; }
+    }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="779" height="369" rx="8" stroke-width="1"/>
+
+  <!-- Top view -->
+  <text class="title" x="20" y="32">Top view</text>
+  <path class="ink" d="M340 60 v-20 m-5 7 l5 -7 l5 7" stroke-width="1.5"/>
+  <text class="muted" x="335" y="74">N</text>
+  <circle class="faint" cx="120" cy="205" r="100" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text class="muted" x="62" y="96">25 m render distance</text>
+  <line class="drawn-line" x1="120" y1="205" x2="214.9" y2="173.4" stroke-width="2"/>
+  <line class="faint" x1="214.9" y1="173.4" x2="351.9" y2="127.7" stroke-width="1.5" stroke-dasharray="2 4"/>
+  <circle class="real" cx="360" cy="125" r="8" stroke-width="2.5"/>
+  <circle class="drawn" cx="214.9" cy="173.4" r="7"/>
+  <circle class="cam" cx="120" cy="205" r="5"/>
+  <text x="96" y="229">Camera</text>
+  <text class="real-text" x="290" y="106">Real target, 1 km</text>
+  <text class="drawn-text" x="190" y="155">Drawn here</text>
+  <text class="muted" x="20" y="334">Same bearing, pulled in to the render</text>
+  <text class="muted" x="20" y="350">distance. Not to scale.</text>
+
+  <!-- Side view -->
+  <g transform="translate(20,0)">
+    <text class="title" x="400" y="32">Side view</text>
+    <path class="hill" d="M600 290 Q690 120 740 140 L740 290 Z"/>
+    <line class="ink" x1="400" y1="290" x2="740" y2="290" stroke-width="1.5"/>
+    <line class="faint" x1="420" y1="262" x2="740" y2="262" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <text class="muted" x="436" y="281">eye level</text>
+    <line class="drawn-line" x1="420" y1="262" x2="560" y2="204.4" stroke-width="2"/>
+    <line class="faint" x1="560" y1="204.4" x2="712" y2="141.8" stroke-width="1.5" stroke-dasharray="2 4"/>
+    <path class="ink" d="M475 262 A55 55 0 0 0 470.9 241" stroke-width="1.5"/>
+    <text class="muted" x="482" y="252">same angle</text>
+    <line class="faint" x1="560" y1="204.4" x2="560" y2="262" stroke-width="1.5"/>
+    <text class="drawn-text" x="566" y="238">1 m</text>
+    <line class="faint" x1="720" y1="138.5" x2="720" y2="262" stroke-width="1.5"/>
+    <text class="real-text" x="682" y="210">40 m</text>
+    <circle class="real" cx="720" cy="138.5" r="8" stroke-width="2.5"/>
+    <circle class="drawn" cx="560" cy="204.4" r="7"/>
+    <rect class="cam" x="414" y="256" width="12" height="12" rx="2"/>
+    <text class="drawn-text" x="545" y="308">25 m</text>
+    <text class="real-text" x="704" y="308">1 km</text>
+    <text class="muted" x="400" y="334">Height is scaled by the same ratio (25/1000),</text>
+    <text class="muted" x="400" y="350">so the target keeps its angle above the horizon.</text>
+  </g>
+</svg>

@@ -17,7 +17,24 @@ Because ARCore's own tracking is far more precise than GPS, a dozen GPS fixes ta
 
 To place a coordinate, the tracker works out where the camera is in the real world, finds the bearing and distance to the target, and converts that into a direction in ARCore's world using the north estimate.
 
+```mermaid
+flowchart LR
+    gps["GPS fix"] --> pairs
+    compass["Compass heading,<br/>corrected to true north"] --> pairs
+    geo["Geospatial pose<br/>(replaces GPS and compass<br/>when available)"] -.-> pairs
+    camera["ARCore camera pose<br/>at the same moment"] --> pairs
+    pairs["Paired samples"] --> alignment["WorldAlignment<br/>weighted average,<br/>outliers dropped"]
+    alignment --> north["Which way is north<br/>in ARCore's world"]
+    alignment --> origin["Where ARCore's origin<br/>is on earth"]
+    north --> place["GeoTracker.place()"]
+    origin --> place
+    target["Target GeoCoordinate"] --> place
+    place --> world["World position<br/>for an anchor"]
+```
+
 ## Distant targets
+
+![A target 1 km away is drawn 25 metres away on the same bearing, with its height scaled by the same ratio](images/distant-targets.svg)
 
 Renderers clip anything beyond their far plane; Sceneform's is 30 metres. Targets further than the maximum render distance (25 metres by default) are drawn at that distance in the correct direction. Their height above or below the camera is scaled by the same ratio, so a hilltop 2 km away still appears slightly above the horizon.
 
